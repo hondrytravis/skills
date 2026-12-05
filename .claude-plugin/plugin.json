@@ -6,6 +6,11 @@
       "description": "Design stress-test engine. Pressure-tests your draft against real-world edge cases, code constraints, and failure paths. Outputs a tight Facet Brief."
     },
     {
+      "name": "decide",
+      "path": "skills/decide/SKILL.md",
+      "description": "盲区决策协议（缩 · 验 · 退），仅通过 /decide 显式调用。先查影响面判红绿灯，对关键断言做一手查证（未核实降级暂定），写清崩塌与翻转条件及退路，默认零追问输出精简决策卡。"
+    },
+    {
       "name": "fable-fuse",
       "path": "skills/fable-fuse/SKILL.md",
       "description": "Fable-Fuse 元学习框架。寓言降维 + 限时熔断 + 费曼验收，防止完美主义式深挖和原地打转收益递减。"

@@ -1,11 +1,12 @@
 # Facet Skills
 
-SDD-oriented agent skills for design stress-testing and staged learning. Each skill is intentionally scoped: it either pressure-tests a design before implementation, or helps turn knowledge into something usable without falling into perfectionist deep-dives.
+SDD-oriented agent skills for blind-spot decision-making, design stress-testing, and staged learning. Each skill is intentionally scoped: it either narrows unfamiliar choices down to low-risk bets, pressure-tests a design before implementation, or helps turn knowledge into something usable without falling into perfectionist deep-dives.
 
 ## Skills
 
 | Skill | Description |
 |---|---|
+| **[decide](./skills/decide/SKILL.md)** | Blind-spot decision protocol (缩 · 验 · 退). Invoked explicitly via `/decide`. Helps non-experts triage reversibility, check key claims against primary sources where tools allow (downgrading unverified red-light picks to tentative), and get a compact Decision Card with rollback paths. |
 | **[facet](./skills/facet/SKILL.md)** | Design stress-test engine. Grills your draft against edge cases, code constraints, and failure paths. Outputs a Facet Brief. |
 | **[fable-fuse](./skills/fable-fuse/SKILL.md)** | Meta-learning protocol. Uses fable-based simplification, bounded regress, Feynman checks, and cognitive debt to help users learn in stages and turn knowledge into something usable. |
 
@@ -21,12 +22,19 @@ SDD-oriented agent skills for design stress-testing and staged learning. Each sk
 # All skills from this repo
 npx skills@latest add hondrytravis/skills
 
+# Just Decide
+npx skills add https://github.com/hondrytravis/skills --skill decide
+
 # Just Facet
 npx skills add https://github.com/hondrytravis/skills --skill facet
 
 # Just Fable-Fuse
 npx skills add https://github.com/hondrytravis/skills --skill fable-fuse
 ```
+
+## Decide
+
+Decide is a read-only, zero-interrogation decision protocol for unfamiliar domains (invoked via slash command `/decide` only). When you are not a domain expert and face a single questionable AI proposal, multiple options, or an unclear direction, it checks impact scope before triaging reversibility (green vs. red light), verifies key claims against primary sources when tools are available (explicitly marking gaps unverified and downgrading red-light recommendations to tentative), skips generic pros/cons in favor of failure and flip conditions, and hands you a compact Decision Card with an explicit rollback path.
 
 ## Fable-Fuse
 
