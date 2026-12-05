@@ -1,6 +1,6 @@
 # Facet Skills
 
-SDD-oriented agent skills for blind-spot decision-making, design stress-testing, and staged learning. Each skill is intentionally scoped: it either narrows unfamiliar choices down to low-risk bets, pressure-tests a design before implementation, or helps turn knowledge into something usable without falling into perfectionist deep-dives.
+SDD-oriented agent skills covering the full spec-to-code lifecycle: blind-spot decision-making, design stress-testing, staged learning, testing discipline, and two-axis OpenSpec branch review.
 
 ## Skills
 
@@ -8,7 +8,9 @@ SDD-oriented agent skills for blind-spot decision-making, design stress-testing,
 |---|---|
 | **[decide](./skills/decide/SKILL.md)** | Blind-spot decision protocol (缩 · 验 · 退). Invoked explicitly via `/decide`. Helps non-experts triage reversibility, check key claims against primary sources where tools allow (downgrading unverified red-light picks to tentative), and get a compact Decision Card with rollback paths. |
 | **[facet](./skills/facet/SKILL.md)** | Design stress-test engine. Grills your draft against edge cases, code constraints, and failure paths. Outputs a Facet Brief. |
-| **[fable-fuse](./skills/fable-fuse/SKILL.md)** | Meta-learning protocol. Uses fable-based simplification, bounded regress, Feynman checks, and cognitive debt to help users learn in stages and turn knowledge into something usable. |
+| **[fable-fuse](./skills/fable-fuse/SKILL.md)** | Meta-learning protocol (invoked via `/fable-fuse`). Uses fable-based simplification, turn-bounded regress, Feynman checks, and follow-up debt lists to turn unfamiliar concepts into usable working models. |
+| **[test-discipline](./skills/test-discipline/SKILL.md)** | Testing discipline: decide what is worth testing (behavior/contracts, not shape), how to keep tests fast and cheap, when to run them, and what to delete. |
+| **[review](./skills/review/SKILL.md)** | Two-axis OpenSpec diff review (invoked via `/review`). Runs parallel read-only Standards and Spec audits against a fixed point and reports both side by side. |
 
 ---
 
@@ -30,6 +32,12 @@ npx skills add https://github.com/hondrytravis/skills --skill facet
 
 # Just Fable-Fuse
 npx skills add https://github.com/hondrytravis/skills --skill fable-fuse
+
+# Just Test-Discipline
+npx skills add https://github.com/hondrytravis/skills --skill test-discipline
+
+# Just Review
+npx skills add https://github.com/hondrytravis/skills --skill review
 ```
 
 ## Decide
@@ -38,7 +46,15 @@ Decide is a read-only, zero-interrogation decision protocol for unfamiliar domai
 
 ## Fable-Fuse
 
-Fable-Fuse is a meta-learning protocol for staged understanding. It does not try to explain everything at once; it helps the user get one usable slice of knowledge, validate it with a Feynman-style check, record the skipped boundaries as cognitive debt, and come back to repay that debt when practice actually touches the edge.
+Fable-Fuse is a meta-learning protocol for staged understanding (invoked via `/fable-fuse`). It helps you get one usable slice of knowledge through concrete stories and failure boundaries, validate it with a four-layer Feynman check, and track skipped details in a structured follow-up list.
+
+## Test-Discipline
+
+Test-Discipline separates valuable behavioral and contract assertions from fragile shape assertions (layout, styling, call counts, snapshots). It defines when to run tests (never per single edit, affected tests per stage, full suite + build + lint before push), how to handle flaky or slow tests, and when to delete obsolete or bug-specific tests.
+
+## Review
+
+Review audits changes since a fixed point (commit, branch, tag, or merge-base, including work-in-progress and untracked files) along two separate axes in parallel: repo **Standards** and originating **OpenSpec** artifacts (`proposal.md`, `design.md`, `tasks.md`, `specs/`). Adapted from `mattpocock-skills/code-review` for OpenSpec workflows.
 
 ## What makes it different
 

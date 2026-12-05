@@ -13,7 +13,17 @@
     {
       "name": "fable-fuse",
       "path": "skills/fable-fuse/SKILL.md",
-      "description": "Fable-Fuse 元学习框架。寓言降维 + 限时熔断 + 费曼验收，防止完美主义式深挖和原地打转收益递减。"
+      "description": "Fable-Fuse 分阶段学习协议，仅通过 /fable-fuse 调用。故事降维 + 轮次熔断 + 费曼四层验收 + 待补清单，避免无限深挖。"
+    },
+    {
+      "name": "test-discipline",
+      "path": "skills/test-discipline/SKILL.md",
+      "description": "测试规范：判一条测试该不该写（保护逻辑不保护形状）、怎么写便宜、什么时候跑、什么该删。"
+    },
+    {
+      "name": "review",
+      "path": "skills/review/SKILL.md",
+      "description": "双轴 OpenSpec 分支审查，仅通过 /review 调用。并行核查代码规范（Standards）与 OpenSpec 规格一致度（Spec），并列输出报告。"
     }
   ]
 }
